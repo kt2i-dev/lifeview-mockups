@@ -159,14 +159,9 @@ table.list tbody tr:nth-child(even) td{background:#eaf1fb}
 .segs button{border:0;border-right:1px solid #0a5bd3;background:#fff;color:#0a5bd3;font:inherit;font-size:12px;min-width:150px;min-height:32px;cursor:pointer}
 .segs button:last-child{border-right:0}.segs button.on{background:#0a5bd3;color:#fff}
 .abar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.acard{border:1px solid #dde2e9;border-radius:6px;padding:16px 32px 24px;margin-bottom:14px;position:relative}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:14px}
-.pill.home{background:#e7f4ec;color:#14532d}.pill.mail{background:#fdecea;color:#7a1a12}
-.acard .g{display:grid;grid-template-columns:2fr 1fr .6fr .6fr 1.6fr;gap:12px 24px;margin-top:22px}
-.acard .lbl{font-size:12px;color:#5b6575}.acard .val{font-size:14px;margin-top:3px}
-.ico{position:absolute;top:16px;right:24px;border:0;background:none;cursor:pointer;color:#2b3340;padding:4px}
 .ph{border:1px dashed #b9c1cc;border-radius:8px;padding:28px;text-align:center;color:#5b6575;font-size:14px}
-@media (max-width:760px){.acard .g{grid-template-columns:minmax(0,1fr)}.segs button{min-width:0;padding:0 12px}}
+.dsb.info{margin-bottom:14px}
+@media (max-width:760px){.segs button{min-width:0;padding:0 12px}}
 .nb{display:inline-block;margin-left:8px;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#6b4500;background:#fffbe8;border:1px dashed #d9b75e;border-radius:4px;padding:1px 6px;vertical-align:middle;font-weight:400}
 .chk{display:flex;gap:6px;align-items:center;font-size:12px;color:#3a4350}
 .segs{display:inline-flex;border:1px solid #0a5bd3;border-radius:6px;overflow:hidden}.segs.mb{margin-bottom:16px}
@@ -206,6 +201,12 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
         <button type="button" class="{{segEmpty}}" onClick="{{toEmpty}}">Empty</button>
         <button type="button" class="{{segError}}" onClick="{{toError}}">Error</button>
         <button type="button" class="{{segLoading}}" onClick="{{toLoading}}">Loading</button>
+      </div>
+    </div>
+    <div class="mock-g">HR mailing address
+      <div class="seg">
+        <button type="button" class="{{segMailOn}}" onClick="{{toMailOn}}">On file</button>
+        <button type="button" class="{{segMailNone}}" onClick="{{toMailNone}}">None on file</button>
       </div>
     </div>
   </div>
@@ -528,14 +529,24 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
    <template data-sc-if value="{{area_hr}}" hint-placeholder-val="{{ true }}">
   <template data-sc-if value="{{tab_addresses}}" hint-placeholder-val="{{ false }}">
    <template data-sc-if value="{{addr_cards}}" hint-placeholder-val="{{ true }}">
-    <div class="abar"><div class="segs" role="group" aria-label="Address type"><button type="button" class="{{a_any}}" onClick="{{a_toAny}}">Any Type</button><button type="button" class="{{a_home}}" onClick="{{a_toHome}}">Home</button><button type="button" class="{{a_mail}}" onClick="{{a_toMail}}">Mailing</button></div><div class="actions"><button type="button" class="sbtn out" onClick="{{addr_toHist}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button><template data-sc-if value="{{admin}}"><button type="button" class="sbtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add</button></template></div></div>
-    <template data-sc-if value="{{a_showHome}}"><div class="acard"><span class="pill home">Home</span><template data-sc-if value="{{admin}}"><button type="button" class="ico" aria-label="Edit Home address"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg></button></template><div class="g"><div><div class="lbl">Street Address Line 1</div><div class="val">1200 SAMPLE AVE</div></div><div><div class="lbl">City</div><div class="val">BELLFLOWER</div></div><div><div class="lbl">State</div><div class="val">CA</div></div><div><div class="lbl">Zip</div><div class="val">90706</div></div><div><div class="lbl">Personal Email</div><div class="val">ALEX.SAMPLE@EXAMPLE.COM</div></div></div></div></template>
-    <template data-sc-if value="{{a_showMail}}"><div class="acard"><span class="pill mail">Mailing</span><template data-sc-if value="{{admin}}"><button type="button" class="ico" aria-label="Edit Mailing address"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg></button></template><div class="g"><div><div class="lbl">Street Address Line 1</div><div class="val">PO BOX 1234</div></div><div><div class="lbl">City</div><div class="val">BELLFLOWER</div></div><div><div class="lbl">State</div><div class="val">CA</div></div><div><div class="lbl">Zip</div><div class="val">90707</div></div><div><div class="lbl"></div><div class="val"></div></div></div></div></template>
+    <div class="abar"><div class="segs" role="tablist" aria-label="Address type"><button type="button" role="tab" class="{{a_home}}" aria-selected="{{a_homeSel}}" onClick="{{a_toHome}}">Home</button><button type="button" role="tab" class="{{a_mail}}" aria-selected="{{a_mailSel}}" onClick="{{a_toMail}}">Mailing</button></div></div>
+    <template data-sc-if value="{{a_isHome}}" hint-placeholder-val="{{ true }}">
+    <div class="lhead"><h2>Home Address</h2><div class="actions"><button type="button" class="sbtn out" onClick="{{addr_toHist}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button><template data-sc-if value="{{admin}}"><a class="sbtn" href="hr-home-address.html?mode=edit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg>Edit</a></template></div></div>
+    <div class="sum"><div class="g4"><div><div class="lbl">Effective Date</div><div class="val">10/23/2010</div></div><div><div class="lbl">Street Address</div><div class="val">1200 SAMPLE AVE</div></div><div><div class="lbl">Apt./PO Box/Other</div><div class="val"></div></div><div><div class="lbl">City</div><div class="val">BELLFLOWER</div></div><div><div class="lbl">State</div><div class="val">CA - CALIFORNIA</div></div><div><div class="lbl">ZIP Code</div><div class="val">90706</div></div><div><div class="lbl">Home Phone</div><div class="val">562-555-0100</div></div><div><div class="lbl">Cell Phone</div><div class="val">562-555-0101</div></div><div><div class="lbl">Work Cell Phone</div><div class="val"></div></div><div><div class="lbl">Personal Email Address</div><div class="val">ALEX.SAMPLE@EXAMPLE.COM</div></div><div><div class="lbl">Work Email Address</div><div class="val"></div></div></div></div>
+    </template>
+    <template data-sc-if value="{{a_mailOn}}" hint-placeholder-val="{{ false }}">
+    <div class="lhead"><h2>Mailing Address</h2><div class="actions"><button type="button" class="sbtn out" onClick="{{addr_toHist}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button><template data-sc-if value="{{admin}}"><a class="sbtn" href="hr-mailing-address.html?mode=edit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M14 6l4 4"/></svg>Edit</a></template></div></div>
+    <div class="sum"><div class="g4"><div><div class="lbl">Effective Date</div><div class="val">09/05/2026</div></div><div><div class="lbl">Name</div><div class="val">ALEX J SAMPLE</div></div><div><div class="lbl">Street Address</div><div class="val">PO BOX 1234</div></div><div><div class="lbl">Apt./PO Box/Other</div><div class="val"></div></div><div><div class="lbl">City</div><div class="val">BELLFLOWER</div></div><div><div class="lbl">State</div><div class="val">CA - CALIFORNIA</div></div><div><div class="lbl">ZIP Code</div><div class="val">90707</div></div><div><div class="lbl">Home Phone</div><div class="val"></div></div><div><div class="lbl">Work Phone</div><div class="val"></div></div></div></div>
+    </template>
+    <template data-sc-if value="{{a_mailNone}}" hint-placeholder-val="{{ false }}">
+    <div class="lhead"><h2>Mailing Address</h2><div class="actions"><button type="button" class="sbtn out" onClick="{{addr_toHist}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button><template data-sc-if value="{{admin}}"><a class="sbtn" href="hr-mailing-address.html?mode=add"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add</a></template></div></div>
+    <div class="dsb info" role="status"><svg class="dsb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div class="dsb-b">No mailing address on file.</div></div>
+    </template>
    </template>
    <template data-sc-if value="{{addr_hist}}" hint-placeholder-val="{{ false }}">
-    <button type="button" class="crumb" onClick="{{addr_toCards}}">← Back to addresses</button>
-    <div class="lhead"><h2>Address History</h2><div class="actions"><label class="chk"><input type="checkbox">Display Reversed</label></div></div>
-    <div class="abar"><div class="segs" role="group" aria-label="History of"><button type="button" class="{{h_home}}" onClick="{{h_toHome}}">Home</button><button type="button" class="{{h_mail}}" onClick="{{h_toMail}}">Mailing</button></div></div>
+    <template data-sc-if value="{{h_isHome}}">    <button type="button" class="crumb" onClick="{{addr_toCards}}">← Back to Home Address</button></template>
+    <template data-sc-if value="{{h_isMail}}">    <button type="button" class="crumb" onClick="{{addr_toCards}}">← Back to Mailing Address</button></template>
+    <div class="lhead"><h2>{{h_title}}</h2><div class="actions"><label class="chk"><input type="checkbox">Display Reversed</label></div></div>
     <template data-sc-if value="{{h_isHome}}">
     <template data-sc-if value="{{lsEmpty}}" hint-placeholder-val="{{ false }}"><div class="nores" role="status"><svg class="nores-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>No results found matching search criteria.</div></template>
     <template data-sc-if value="{{lsError}}" hint-placeholder-val="{{ false }}"><div class="nores" role="alert"><svg class="nores-i warn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Couldn’t load this list: the server didn’t respond in time. Try again in a moment.</div></template>
@@ -575,13 +586,13 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
     </template>
    </template>
    <template data-sc-if value="{{addr_row}}" hint-placeholder-val="{{ false }}">
-    <button type="button" class="crumb" onClick="{{addr_toHist}}">← Back to Address History</button>
+    <button type="button" class="crumb" onClick="{{addr_toHist}}">← Back to {{h_title}}</button>
     <template data-sc-if value="{{h_isHome}}"><div class="lhead"><div><h2>Home Address · 10/23/2010<span class="tag">Read-only</span></h2></div></div><div class="rec">
-<section class="card"><h2>Address Details</h2><div class="grid c3"><div class="f"><span class="lbl">Street Address</span><span class="val">1200 SAMPLE AVE</span></div><div class="f"><span class="lbl">Apt./PO Box/Other</span><span class="val"></span></div><div class="f"><span class="lbl">City</span><span class="val">BELLFLOWER</span></div><div class="f"><span class="lbl">State</span><span class="val">CA</span></div><div class="f"><span class="lbl">ZIP Code</span><span class="val">90706</span></div><div class="f"><span class="lbl">Home Phone</span><span class="val">562-555-0100</span></div><div class="f"><span class="lbl">Cell Phone</span><span class="val">562-555-0101</span></div><div class="f"><span class="lbl">Personal Email Address</span><span class="val">ALEX.SAMPLE@EXAMPLE.COM</span></div><div class="f"><span class="lbl">Work Email Address</span><span class="val"></span></div><div class="f"><span class="lbl">Work Cell Phone</span><span class="val"></span></div></div></section>
+<section class="card"><h2>Address Details</h2><div class="grid c3"><div class="f"><span class="lbl">Street Address</span><span class="val">1200 SAMPLE AVE</span></div><div class="f"><span class="lbl">Apt./PO Box/Other</span><span class="val"></span></div><div class="f"><span class="lbl">City</span><span class="val">BELLFLOWER</span></div><div class="f"><span class="lbl">State</span><span class="val">CA - CALIFORNIA</span></div><div class="f"><span class="lbl">ZIP Code</span><span class="val">90706</span></div><div class="f"><span class="lbl">Home Phone</span><span class="val">562-555-0100</span></div><div class="f"><span class="lbl">Cell Phone</span><span class="val">562-555-0101</span></div><div class="f"><span class="lbl">Personal Email Address</span><span class="val">ALEX.SAMPLE@EXAMPLE.COM</span></div><div class="f"><span class="lbl">Work Email Address</span><span class="val"></span></div><div class="f"><span class="lbl">Work Cell Phone</span><span class="val"></span></div></div></section>
 <section class="card"><h2>Address Record Details</h2><div class="grid c3"><div class="f"><span class="lbl">Record Status</span><span class="val">A - ACTIVE</span></div><div class="f"><span class="lbl">Sequence #</span><span class="val">0004</span></div><div class="f"><span class="lbl">Create Date</span><span class="val">10/22/2010</span></div><div class="f"><span class="lbl">Create Time</span><span class="val">11402215</span></div><div class="f"><span class="lbl">Original Create Date</span><span class="val">06/14/2007</span></div><div class="f"><span class="lbl">Original Create Time</span><span class="val">12384004</span></div></div></section>
 </div></template>
     <template data-sc-if value="{{h_isMail}}"><div class="lhead"><div><h2>Mailing Address · 09/05/2026<span class="tag">Read-only</span></h2></div></div><div class="rec">
-<section class="card"><h2>Address Details</h2><div class="grid c3"><div class="f"><span class="lbl">Address Type</span><span class="val">006 - MAILING ADDRESS</span></div><div class="f"><span class="lbl">Name</span><span class="val">ALEX J SAMPLE</span></div><div class="f"><span class="lbl">Street Address</span><span class="val">PO BOX 1234</span></div><div class="f"><span class="lbl">Apt./PO Box/Other</span><span class="val"></span></div><div class="f"><span class="lbl">City</span><span class="val">BELLFLOWER</span></div><div class="f"><span class="lbl">State</span><span class="val">CA</span></div><div class="f"><span class="lbl">ZIP Code</span><span class="val">90707</span></div><div class="f"><span class="lbl">Home Phone</span><span class="val"></span></div><div class="f"><span class="lbl">Work Phone</span><span class="val"></span></div></div></section>
+<section class="card"><h2>Address Details</h2><div class="grid c3"><div class="f"><span class="lbl">Address Type</span><span class="val">006 - MAILING ADDRESS</span></div><div class="f"><span class="lbl">Name</span><span class="val">ALEX J SAMPLE</span></div><div class="f"><span class="lbl">Street Address</span><span class="val">PO BOX 1234</span></div><div class="f"><span class="lbl">Apt./PO Box/Other</span><span class="val"></span></div><div class="f"><span class="lbl">City</span><span class="val">BELLFLOWER</span></div><div class="f"><span class="lbl">State</span><span class="val">CA - CALIFORNIA</span></div><div class="f"><span class="lbl">ZIP Code</span><span class="val">90707</span></div><div class="f"><span class="lbl">Home Phone</span><span class="val"></span></div><div class="f"><span class="lbl">Work Phone</span><span class="val"></span></div></div></section>
 <section class="card"><h2>Address Record Details</h2><div class="grid c3"><div class="f"><span class="lbl">Record Status</span><span class="val">A - ACTIVE</span></div><div class="f"><span class="lbl">Sequence #</span><span class="val">0002</span></div><div class="f"><span class="lbl">Create Date</span><span class="val">09/05/2026</span></div><div class="f"><span class="lbl">Create Time</span><span class="val">15210744</span></div><div class="f"><span class="lbl">Original Create Date</span><span class="val">06/22/2007</span></div><div class="f"><span class="lbl">Original Create Time</span><span class="val">10002316</span></div></div></section>
 </div></template>
    </template>
@@ -589,12 +600,14 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
     <h3>Notes for the OutSystems build</h3>
     <ul>
       <li><strong>Load only this view.</strong> Its data action fetches only while this tab, section and view are open: its own block inside an If on the open tab or view (or Only on demand, refreshed when the view opens), never on profile load. History, accumulators and detail views load when opened.</li>
-      <li>Your existing Addresses tab, unchanged, plus a <strong>History</strong> button next to Add. History swaps the cards for the history list <strong>in this tab</strong> (breadcrumb back); Details on a row swaps in that record, read-only. Same pattern as Gross to Net on Payroll.</li>
-      <li>History has <strong>Home</strong> and <strong>Mailing</strong> only. It opens on the type you had selected (Home when it was Any Type): LifeView has no combined history, and the two lists have different columns.</li>
-      <li>Home: legacy HRHomeAddressHistoryList, its columns exactly (view HRB27, Address Type 001). Record: HRHomeAddressHistoryDetail.</li>
-      <li>Mailing: LifeView keeps it in “Other Addresses” history (HROtherAddressesHistoryList, same view, every type but 001: 006 Mailing, 003 Emergency Contact …), whose columns are Effective Date · Address Type · Name · Record Status. This list is limited to 006 and <strong>adds Street Address and City</strong> so it reads like the Home list (the legacy list has no street). Record: HROtherAddressesDetail.</li>
-      <li>Emergency contact addresses (003) are in Other Addresses history too, but they belong to the Emergency Contacts tab: not shown here.</li>
-      <li>Calls (built): Home = <code>HREmployeeHomeAddressHistory_Get</code> / <code>HREmployeeHomeAddressHistoryRow_Get</code>; Mailing = <code>HREmployeeMailingAddressHistory_Get</code> / <code>HREmployeeMailingAddressHistoryRow_Get</code> (the row’s colToken). Paged at 25 like LifeView → <code>{skip, pageSize, hasMore, history}</code>, each row with <code>isCurrentRow</code>; <code>includeReversed</code> for Display Reversed.</li>
+      <li><strong>New: Home | Mailing.</strong> The Addresses tab shows the employee’s <strong>current</strong> home address and mailing address (type 006), one at a time, switched by the two tabs. It replaces the Any Type / Home / Mailing cards. Each shows the whole record the HR endpoint returns, read-only, with <strong>History</strong> and <strong>Edit</strong> (Edit hidden for a read-only role).</li>
+      <li>In the app Edit switches the block to inputs <strong>in place</strong> (Details/Edit Screen Template). The mockup opens it as its own board so the buttons, the exceptions toggle and the save results can be tried: <a href="hr-home-address.html">Home Address</a>, <a href="hr-mailing-address.html">Mailing Address</a>.</li>
+      <li>Mailing with none on file (mockup control <strong>Mailing address</strong> → None on file): the GET answers 404, so show “No mailing address on file” (<code>MessageBanner</code>, info) and only <strong>Add</strong>. No fallback to the home address.</li>
+      <li>Calls: Home = <code>HRHomeAddress_Get</code> / <code>_Post</code> / <code>_Put</code>; Mailing = <code>HRMailingAddress_Get</code> / <code>_Post</code> / <code>_Put</code> (all through <code>/v1/hr/ops</code>). Built, mock-tested, not yet live-confirmed. Not the employee self-service <code>EmpHomeAddress</code> / <code>EmpMailingAddress</code> methods: those apply the employee date rules.</li>
+      <li><strong>History</strong> opens the current tab’s history list <strong>in this tab</strong> (breadcrumb back); Details on a row swaps in that record, read-only. Same pattern as Gross to Net on Payroll.</li>
+      <li>Home history: legacy HRHomeAddressHistoryList, its columns exactly (view HRB27, Address Type 001). Record: HRHomeAddressHistoryDetail.</li>
+      <li>Mailing history: LifeView keeps it in “Other Addresses” history (HROtherAddressesHistoryList, same view, every type but 001: 006 Mailing, 003 Emergency Contact …), whose columns are Effective Date · Address Type · Name · Record Status. This list is limited to 006 and <strong>adds Street Address and City</strong> so it reads like the Home list (the legacy list has no street). Record: HROtherAddressesDetail.</li>
+      <li>History calls (built): Home = <code>HREmployeeHomeAddressHistory_Get</code> / <code>HREmployeeHomeAddressHistoryRow_Get</code>; Mailing = <code>HREmployeeMailingAddressHistory_Get</code> / <code>HREmployeeMailingAddressHistoryRow_Get</code> (the row’s colToken). Paged at 25 like LifeView → <code>{skip, pageSize, hasMore, history}</code>, each row with <code>isCurrentRow</code>; <code>includeReversed</code> for Display Reversed.</li>
     </ul>
   </div>
   </template>
@@ -2027,10 +2040,11 @@ class HrArea extends AreaLogic {
     var q = (props && props.query) || {}, keys = ["details", "addresses", "dependents", "emergency", "actions", "education", "skills"], open = {}, view = {};
     ["status", "comp", "pos", "org", "work", "demo", "other"].forEach(function (k) { open[k] = k === 'status'; view[k] = 'det'; });
     this.state = { tab: keys.indexOf(q.tab) >= 0 ? q.tab : 'details', role: 'admin', ls: 'rows', open: open, view: view,
-                   addr: 'cards', atype: 'any', htype: 'home' };
-    // deep links: ?area=hr&tab=details&history=status (any section key), ?area=hr&tab=addresses&history=home|mail
+                   addr: 'cards', atype: q.addr === 'mail' ? 'mail' : 'home', mailNone: false };
+    // deep links: ?area=hr&tab=details&history=status (any section key), ?area=hr&tab=addresses&addr=home|mail, ?area=hr&tab=addresses&history=home|mail
     if (q.history && view[q.history]) { open[q.history] = true; view[q.history] = 'hist'; this.state.tab = 'details'; }
-    if (q.history === 'home' || q.history === 'mail') { this.state.addr = 'hist'; this.state.htype = q.history; this.state.tab = 'addresses'; }
+    if (q.addr === 'home' || q.addr === 'mail') this.state.tab = 'addresses';
+    if (q.history === 'home' || q.history === 'mail') { this.state.addr = 'hist'; this.state.atype = q.history; this.state.tab = 'addresses'; }
   }
   renderVals() {
     var self = this, S = this.state, keys = ["details", "addresses", "dependents", "emergency", "actions", "education", "skills"], admin = S.role === 'admin';
@@ -2054,17 +2068,18 @@ class HrArea extends AreaLogic {
       v[k + '_toggle'] = function () { var op = Object.assign({}, S.open); op[k] = !o; self.setState({ open: op }); };
       v[k + '_toHist'] = setView('hist'); v[k + '_toDet'] = setView('det'); v[k + '_toRow'] = setView('row');
     });
-    var A = S.addr, t = S.atype, h = S.htype;
+    var A = S.addr, t = S.atype, mn = S.mailNone;
     Object.assign(v, {
       addr_cards: A === 'cards', addr_hist: A === 'hist', addr_row: A === 'row',
-      a_any: t === 'any' ? 'on' : '', a_home: t === 'home' ? 'on' : '', a_mail: t === 'mail' ? 'on' : '',
-      a_toAny: function () { self.setState({ atype: 'any' }); }, a_toHome: function () { self.setState({ atype: 'home' }); }, a_toMail: function () { self.setState({ atype: 'mail' }); },
-      a_showHome: t !== 'mail', a_showMail: t !== 'home',
-      addr_toHist: function () { self.setState({ addr: 'hist', htype: A === 'cards' ? (t === 'mail' ? 'mail' : 'home') : h }); top(); },
+      a_home: t === 'home' ? 'on' : '', a_mail: t === 'mail' ? 'on' : '', a_homeSel: t === 'home' ? 'true' : 'false', a_mailSel: t === 'mail' ? 'true' : 'false',
+      a_toHome: function () { self.setState({ atype: 'home' }); }, a_toMail: function () { self.setState({ atype: 'mail' }); },
+      a_isHome: t === 'home', a_mailOn: t === 'mail' && !mn, a_mailNone: t === 'mail' && mn,
+      segMailOn: mn ? '' : 'on', segMailNone: mn ? 'on' : '',
+      toMailOn: function () { self.setState({ mailNone: false }); }, toMailNone: function () { self.setState({ mailNone: true, atype: 'mail' }); },
+      addr_toHist: function () { self.setState({ addr: 'hist' }); top(); },
       addr_toCards: function () { self.setState({ addr: 'cards' }); top(); },
       addr_toRow: function () { self.setState({ addr: 'row' }); top(); },
-      h_home: h === 'home' ? 'on' : '', h_mail: h === 'mail' ? 'on' : '', h_isHome: h === 'home', h_isMail: h === 'mail',
-      h_toHome: function () { self.setState({ htype: 'home' }); }, h_toMail: function () { self.setState({ htype: 'mail' }); }
+      h_isHome: t === 'home', h_isMail: t === 'mail', h_title: t === 'mail' ? 'Mailing Address History' : 'Home Address History'
     });
     return v;
   }

@@ -203,6 +203,7 @@ table.acc tr.total td{font-weight:600}
       <li><strong>Return Exceptions | Override Exceptions</strong> (LifeView’s Submit Options), the <code>ExceptionHandlingToggle</code> block: shown while editing, Return by default and reset to Return every time the form opens and after each save. Override sends <code>?overrideExceptions=true</code> on the write.</li>
       <li>Sections, field order and labels: legacy PayStatusDetail. Buttons: <strong>Update</strong> only (no Add: a new record comes from Payroll New Hire Enrollment).</li>
       <li>Calls: <code>PayStatus_Get</code>, <code>_Put</code>.</li>
+      <li>Pay Rate = <code>payRate</code> (the adjusted rate from the HR compensation record, read by the same GET), not <code>standardPayRate</code> &mdash; the legacy screen never shows that one.</li>
       <li>On an alternate tax entity record (colToken longer than 27) W-2 Pension, City Vehicle, Week 1/2 and Shift Hours aren’t on the Update: show them read-only there.</li>
     </ul>
   </div>

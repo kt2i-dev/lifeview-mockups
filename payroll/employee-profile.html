@@ -1669,7 +1669,7 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
       <li>Details opens <strong>Benefit Enrollment</strong> (view / edit / terminate one benefit). Not enrolled in something yet? That’s the Enrollment tab.</li>
       <li><strong>History</strong> and <strong>Beneficiaries</strong> swap this list for theirs <strong>in this tab</strong> (breadcrumb back), the way Gross to Net works on Payroll.</li>
       <li>Calls: <code>BenEnrollmentInquiry_Get</code> (built, PR #226) → participant block, enrollments and totals. Paged: <code>BenEnrollmentInquiry_Get</code> takes <code>pageSize</code> (default 25, max 100) and <code>skip</code> and answers <code>{skip, pageSize, hasMore, rows}</code>. Use the <code>APIPagination</code> block: send its PageSize as <code>pageSize</code> and its StartIndex as <code>skip</code>; Next shows while <code>hasMore</code>, Previous when skip &gt; 0. No total count: “Page n”, and “Page n of n” once <code>hasMore</code> is false. Set StartIndex back to 0 when a filter changes.</li>
-      <li>Benefit Enrollment’s view is <code>BenBenefit_Get</code> (built); its Update is <strong>not built yet</strong> (marked on that screen).</li>
+      <li>Benefit Enrollment uses <code>BenBenefit_Get</code> to view and <code>BenBenefit_Put</code> to update.</li>
     </ul>
   </div>
    </template>

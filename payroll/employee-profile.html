@@ -251,7 +251,7 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
       <button type="button" role="tab" class="{{cls_details}}" onClick="{{go_details}}">Details</button>
       <button type="button" role="tab" class="{{cls_benefits}}" onClick="{{go_benefits}}">Benefits</button>
       <button type="button" role="tab" class="{{cls_dependents}}" onClick="{{go_dependents}}">Dependents</button>
-      <button type="button" role="tab" class="{{cls_transactions}}" onClick="{{go_transactions}}">Transactions</button>
+      <button type="button" role="tab" class="{{cls_accounting}}" onClick="{{go_accounting}}">Accounting</button>
       <button type="button" role="tab" class="{{cls_enrollment}}" onClick="{{go_enrollment}}">Enrollment</button>
     </div>
    </template>
@@ -1669,7 +1669,7 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
       <li>Details opens <strong>Benefit Enrollment</strong> (view / edit / terminate one benefit). Not enrolled in something yet? That’s the Enrollment tab.</li>
       <li><strong>History</strong> and <strong>Beneficiaries</strong> swap this list for theirs <strong>in this tab</strong> (breadcrumb back), the way Gross to Net works on Payroll.</li>
       <li>Calls: <code>BenEnrollmentInquiry_Get</code> (built, PR #226) → participant block, enrollments and totals. Paged: <code>BenEnrollmentInquiry_Get</code> takes <code>pageSize</code> (default 25, max 100) and <code>skip</code> and answers <code>{skip, pageSize, hasMore, rows}</code>. Use the <code>APIPagination</code> block: send its PageSize as <code>pageSize</code> and its StartIndex as <code>skip</code>; Next shows while <code>hasMore</code>, Previous when skip &gt; 0. No total count: “Page n”, and “Page n of n” once <code>hasMore</code> is false. Set StartIndex back to 0 when a filter changes.</li>
-      <li>Benefit Enrollment’s read and write are <strong>not built yet</strong> (marked on that screen).</li>
+      <li>Benefit Enrollment’s view is <code>BenBenefit_Get</code> (built); its Update is <strong>not built yet</strong> (marked on that screen).</li>
     </ul>
   </div>
    </template>
@@ -1885,13 +1885,43 @@ table.list td select,table.list td input[type=text]{height:28px;border:1px solid
   </div>
    </template>
   </template>
-  <template data-sc-if value="{{tab_transactions}}" hint-placeholder-val="{{ false }}">
-    <div class="ph"><strong>Coming soon</strong>What this tab holds isn’t decided yet.</div>
+  <template data-sc-if value="{{tab_accounting}}" hint-placeholder-val="{{ false }}">
+    <div class="lhead"><h2>Accounting<span class="tag">Read-only</span></h2><div class="actions"><label class="chk"><input type="checkbox">Display Reversed</label></div></div>
+    <div class="filters">
+      <label>Benefit ID<select><option>Select…</option><option>0040 – HEALTH INSURANCE</option><option>0041 – BASIC LIFE INSURANCE</option><option>0042 – DENTAL INSURANCE</option><option>0049 – VISION</option></select></label>
+      <div class="factions"><button type="button" class="sbtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button><button type="button" class="sbtn out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Reset</button></div>
+    </div>
+    <template data-sc-if value="{{lsEmpty}}" hint-placeholder-val="{{ false }}"><div class="nores" role="status"><svg class="nores-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>No results found matching search criteria.</div></template>
+    <template data-sc-if value="{{lsError}}" hint-placeholder-val="{{ false }}"><div class="nores" role="alert"><svg class="nores-i warn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Couldn’t load this list: the server didn’t respond in time. Try again in a moment.</div></template>
+    <template data-sc-if value="{{lsLoading}}" hint-placeholder-val="{{ false }}"><div class="loadbox" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div></template>
+    <template data-sc-if value="{{lsRows}}" hint-placeholder-val="{{ true }}">
+    <div class="ltbl"><table class="list"><thead><tr><th scope="col">Date</th><th scope="col">Benefit ID</th><th scope="col">Plan ID</th><th scope="col">Type</th><th scope="col">Trans #</th><th scope="col">Amount</th><th scope="col">SEQ #</th><th scope="col">Actions</th></tr></thead><tbody>
+      <tr><td>03/06/2026</td><td>0040 - HEALTH INSURANCE</td><td>GWH - GREAT WEST PPO HIGH</td><td>EN</td><td>100</td><td>0.00</td><td>1</td><td><div class="lact"><a class="sbtn" href="accounting-detail.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Details</a></div></td></tr>
+      <tr><td>02/20/2026</td><td>0040 - HEALTH INSURANCE</td><td>GWH - GREAT WEST PPO HIGH</td><td>PM</td><td>200</td><td>-190.00</td><td>2</td><td><div class="lact"><a class="sbtn" href="accounting-detail.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Details</a></div></td></tr>
+      <tr><td>02/06/2026</td><td>0042 - DENTAL INSURANCE</td><td>DLT - DELTA DENTAL PPO</td><td>PM</td><td>200</td><td>-22.18</td><td>1</td><td><div class="lact"><a class="sbtn" href="accounting-detail.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Details</a></div></td></tr>
+    </tbody></table></div>
+    </template>
+    <template data-sc-if value="{{lsRows}}" hint-placeholder-val="{{ true }}">
+    <nav class="pager" aria-label="Pages">
+      <template data-sc-if value="{{pgHasPrev}}"><button type="button" class="sbtn" onClick="{{pgPrev}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</button></template>
+      <span class="pg" aria-live="polite">{{pgLabel}}</span>
+      <template data-sc-if value="{{pgHasNext}}"><button type="button" class="sbtn" onClick="{{pgNext}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next</button></template>
+    </nav>
+    </template>
+    <template data-sc-if value="{{lsLoading}}" hint-placeholder-val="{{ false }}">
+    <nav class="pager" aria-label="Pages" aria-busy="true">
+      <template data-sc-if value="{{pgHasPrev}}"><button type="button" class="sbtn" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</button></template>
+      <span class="pg">{{pgLabel}}</span>
+      <template data-sc-if value="{{pgHasNext}}"><button type="button" class="sbtn" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next</button></template>
+    </nav>
+    </template>
     <div class="notes">
     <h3>Notes for the OutSystems build</h3>
     <ul>
       <li><strong>Load only this view.</strong> Its data action fetches only while this tab, section and view are open: its own block inside an If on the open tab or view (or Only on demand, refreshed when the view opens), never on profile load. History, accumulators and detail views load when opened.</li>
-      <li>Placeholder, decided 2026-11-12: the tab’s contents are still open. Candidates from LifeView: benefit premium accounting (BenAccountingList / Detail / HistoryList), savings-plan transactions (BenSavingsTransactions*), and payments / earnings and hours (BenPaymentsUpdateList, BenEarningsAndHoursUpdateList, BenServiceOverridesUpdateList). None is built in the gateway.</li>
+      <li>Legacy BenAccountingHistoryList (view BPA90): its columns, plus Benefit ID so rows can be told apart when the filter is blank (blank = all benefits).</li>
+      <li>Details opens <strong>Accounting Details</strong>. Display Reversed: unchecked by default; checked = <code>includeReversed=true</code>.</li>
+      <li>Calls: <code>BenAccountingHistory_List</code> with <code>benefitId</code>. Paged: <code>BenAccountingHistory_List</code> takes <code>pageSize</code> (default 25, max 100) and <code>skip</code> and answers <code>{skip, pageSize, hasMore, rows}</code>. Use the <code>APIPagination</code> block: send its PageSize as <code>pageSize</code> and its StartIndex as <code>skip</code>; Next shows while <code>hasMore</code>, Previous when skip &gt; 0. No total count: “Page n”, and “Page n of n” once <code>hasMore</code> is false. Set StartIndex back to 0 when a filter changes.</li>
     </ul>
   </div>
   </template>
@@ -2116,13 +2146,13 @@ class PayrollArea extends AreaLogic {
 class BenefitsArea extends AreaLogic {
   constructor(props) {
     super(props);
-    var q = (props && props.query) || {}, keys = ["details", "benefits", "dependents", "transactions", "enrollment"];
+    var q = (props && props.query) || {}, keys = ["details", "benefits", "dependents", "accounting", "enrollment"];
     var views = ['list', 'hist', 'bens', 'depHist', 'depBen'];
     this.state = { tab: keys.indexOf(q.tab) >= 0 ? q.tab : 'benefits', view: views.indexOf(q.view) >= 0 ? q.view : 'list',
                    role: 'admin', ls: 'rows', en: ['emp', 'dep', 'mod'].indexOf(q.en) >= 0 ? q.en : 'emp', banner: '' };
   }
   renderVals() {
-    var self = this, S = this.state, keys = ["details", "benefits", "dependents", "transactions", "enrollment"], admin = S.role === 'admin', w = S.view;
+    var self = this, S = this.state, keys = ["details", "benefits", "dependents", "accounting", "enrollment"], admin = S.role === 'admin', w = S.view;
     var go = function (o) { return function () { self.setState(Object.assign({ banner: '' }, o)); if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); }; };
     var v = { admin: admin, segAdmin: admin ? 'on' : '', segReader: admin ? '' : 'on',
       toAdmin: function () { self.setState({ role: 'admin' }); }, toReader: function () { self.setState({ role: 'reader' }); },
@@ -2149,7 +2179,7 @@ class BenefitsArea extends AreaLogic {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    var q = (props && props.query) || {}, TABS = {"hr": ["details", "addresses", "dependents", "emergency", "actions", "education", "skills"], "payroll": ["details", "paychecks", "taxes", "deductions", "additional", "accruals", "w2s", "dd", "calpers", "status", "controls", "garnishments"], "benefits": ["details", "benefits", "dependents", "transactions", "enrollment"]}, order = ['payroll', 'benefits', 'hr'];
+    var q = (props && props.query) || {}, TABS = {"hr": ["details", "addresses", "dependents", "emergency", "actions", "education", "skills"], "payroll": ["details", "paychecks", "taxes", "deductions", "additional", "accruals", "w2s", "dd", "calpers", "status", "controls", "garnishments"], "benefits": ["details", "benefits", "dependents", "accounting", "enrollment"]}, order = ['payroll', 'benefits', 'hr'];
     // ?area= picks the tile; without it a tab name picks the area that has it (Details = HR)
     var area = TABS[q.area] ? q.area : (order.filter(function (a) { return q.tab && q.tab !== 'details' && TABS[a].indexOf(q.tab) >= 0; })[0] || 'hr');
     var C = { hr: HrArea, payroll: PayrollArea, benefits: BenefitsArea }, self = this;

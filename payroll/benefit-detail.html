@@ -156,7 +156,7 @@ table.acc tr.total td{font-weight:600}
   <template data-sc-if value="{{banner}}" hint-placeholder-val="{{ false }}">
     <div class="banner" role="status">{{banner}}</div>
   </template>
-  <p class="src" style="margin:0 0 16px">Mockup of a write the gateway hasn’t built yet: the Benefit Enrollment read and Update (legacy BenEmployeeChangeDetail, view BPA55). The screen follows the legacy contract; the calls named in the notes are proposals.</p>
+  <p class="src" style="margin:0 0 16px">Mockup of a write the gateway hasn’t built yet: the Benefit Enrollment Update (legacy BenEmployeeChangeDetail, view BPA55). View is built: BenBenefit_Get. The screen follows the legacy contract; the calls named in the notes are proposals.</p>
 
   <template data-sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
     <section class="card"><div class="loadbox" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div></section>
@@ -205,7 +205,7 @@ table.acc tr.total td{font-weight:600}
       <li>Legacy BenEmployeeChangeDetail: sections, order and labels as the JSP. Editable = the fields on its Update; the participant block comes from HR (HRB12P / HRB10) and stays read-only.</li>
       <li>Terminating a benefit = Edit, Benefit Status T + Term Reason + Termination Date, Update (legacy “Terminating an employee’s enrollment”). There’s no Delete: the legacy screen’s Reverse isn’t on its contract here.</li>
       <li>LifeView has a second Update for a coverage-only change (UpdateCOVER); the gateway would pick it when only Coverage changed, the way Pay Status picks its Update.</li>
-      <li>Proposed calls: <code>BenBenefit_Get</code> / <code>BenBenefit_Put</code> (Benefit ID + Effective Date). <strong>Not built yet.</strong></li>
+      <li>View = <code>BenBenefit_Get</code> (built): <code>benefitId</code> from the row; from History also pass its <code>effectiveDate</code> and <code>colToken</code>. Save = proposed <code>BenBenefit_Put</code>, <strong>not built yet</strong>.</li>
     </ul>
   </div>
 
